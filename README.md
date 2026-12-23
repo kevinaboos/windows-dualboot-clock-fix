@@ -4,6 +4,16 @@ Fixes Windows showing the wrong time after you boot into Linux on a dual-boot PC
 
 [![Download DualBootClockFix.ps1](https://img.shields.io/badge/Download-DualBootClockFix.ps1-2ea44f?style=for-the-badge)](https://github.com/kevinaboos/windows-dualboot-clock-fix/releases/latest/download/DualBootClockFix.ps1)
 
+## Quick usage guide
+
+Paste this into PowerShell, approve the administrator prompt, and then restart Windows once:
+
+```powershell
+irm https://github.com/kevinaboos/windows-dualboot-clock-fix/releases/latest/download/DualBootClockFix.ps1 -OutFile "$env:TEMP\DualBootClockFix.ps1"; powershell -ExecutionPolicy Bypass -File "$env:TEMP\DualBootClockFix.ps1"
+```
+
+To undo it, run the same line with `-Uninstall` added at the end.
+
 ## The problem
 
 A PC has one hardware clock (the RTC), shared by every operating system on it. Linux stores UTC in it, but Windows assumes it holds local time. After a Linux session, Windows therefore starts with its clock off by your time zone's UTC offset (for example, 8 hours ahead in California in winter) and stays wrong until it happens to resync with an internet time server. After a Windows session, Linux has the same problem in reverse.
